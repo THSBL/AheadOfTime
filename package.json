@@ -54,7 +54,7 @@
     "esbuild@0.25.12": true,
     "esbuild@0.28.2": true,
     "protobufjs@7.6.6": true,
-    "@google/genai@2.21.0": true
+    "@google/genai@2.32.0": true
   },
   "overrides": {
     "proxy-addr": "^2.0.8",

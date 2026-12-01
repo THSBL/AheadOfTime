@@ -32,7 +32,7 @@ Scope: every API route (Vercel functions in `api/` and their `server.ts` twins),
 
 ## Remaining (not fixed)
 
-- **Content-Security-Policy** beyond `frame-ancestors`: needs testing against Google sign-in, analytics and fonts before it can be switched on.
+- ~~Content-Security-Policy~~: now on for every page (`vercel.json`), with a wider policy only on `/p/*` and `/try` for ads.
 - **Landing-page calendar poll** takes unauthenticated answers (validated and size-capped); someone could still post many fake answers. Add per-IP limiting if the numbers ever look off.
 - **Gemini data terms**: whether Google may use API data depends on the Gemini API tier (paid vs free). Check the project's billing tier matches what the privacy page promises.
 
@@ -40,3 +40,10 @@ Scope: every API route (Vercel functions in `api/` and their `server.ts` twins),
 
 - `CRON_SECRET` must be set in Vercel (the cron jobs and set-webhook refuse to run without it).
 - Optional: set `TELEGRAM_WEBHOOK_SECRET`; otherwise the derived one is used automatically. After this deploy, the first Telegram message re-registers the webhook with its secret by itself; if messages stop arriving, call `POST /api/telegram/set-webhook` with `Authorization: Bearer <CRON_SECRET>`.
+
+## Check — December 2026
+
+- `npm audit`: React Router 7.18.3 had 3 advisories (high: XSS in meta-refresh attributes, prototype pollution, SSR denial of service). Updated to 7.18.7; every dependency updated within its range. `npm audit` now reports 0.
+- No `http://` resources in served pages (no mixed content); HSTS, CSP with `upgrade-insecure-requests`, `nosniff` and `frame-ancestors 'none'` are all set.
+- **Blocked on a work VPN as "insecure"**: nothing in the site causes this. `.app` is an HTTPS-only domain (HSTS preloaded in every browser), so a company network that inspects TLS, or a web filter that blocks newly registered or uncategorised domains, shows a security error with no way past it. The fix is on the filter side: ask IT to allow `aheadoftime.app`, and submit the domain for categorisation (Zscaler, Palo Alto, Fortinet, Cisco Talos, Symantec/Broadcom site review).
+- Optional: publish `/.well-known/security.txt` once there is a public contact address.
